@@ -1,4 +1,4 @@
-import { findPostBySlugCached } from "@/src/lib/post/queries";
+import { findPublicPostBySlugCached } from "@/src/lib/post/queries/public";
 import Image from "next/image";
 import { PostHeading } from "../PostHeading";
 import PostDate from "../PostDate";
@@ -13,12 +13,12 @@ export default async function SinglePost(props: SinglePostProps) {
   const slug = props.slug ?? (await props.params)?.slug;
   if (!slug) return null;
 
-  const post = await findPostBySlugCached(slug);
+  const post = await findPublicPostBySlugCached(slug);
   return (
     <article className="mb-16">
       <header className="group flex flex-col gap-4 mb-4">
         <Image
-          className="rounded-xl"
+          className="mx-auto rounded-xl"
           src={post.coverImageUrl}
           width={1200}
           height={720}
