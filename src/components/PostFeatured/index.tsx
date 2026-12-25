@@ -1,9 +1,17 @@
+import ErrorMessage from "../ErrorMessage";
 import { PostCoverImage } from "../PostCoverImage";
 import { PostSummary } from "../PostSummary";
+import { findAllPublicPostsCached } from "@/src/lib/post/queries/public";
 
-export function PostFeatured() {
-  const slug = "bryen-9";
-  const postLink = `/post/${slug}`;
+export async function PostFeatured() {
+  const posts = await findAllPublicPostsCached();
+  if (posts.length <= 0) {
+    return (
+      <ErrorMessage contentTitle="Ops 😅" content="Nenhum post criado ainda." />
+    );
+  }
+  const post = posts[0];
+  const postLink = `/post/${post.slug}`;
 
   return (
     <section className="grid grid-cols-1 gap-8 mb-16 sm:grid-cols-2 group">
@@ -12,8 +20,8 @@ export function PostFeatured() {
         imageProps={{
           width: 1200,
           height: 720,
-          src: "/images/bryen_9.png",
-          alt: "Post Cover Image",
+          src: post.coverImageUrl,
+          alt: post.title,
           priority: true,
         }}
       />
@@ -21,9 +29,9 @@ export function PostFeatured() {
       <PostSummary
         postLink={postLink}
         postHeading="h1"
-        createdAt="2024-06-01"
-        title="Lorem ipsum dolor sit amet."
-        excerpt="Lorem ipsum dolor sit amet, consectetur adipisicing elit. Optio voluptates quam atque sint eligendi quas obcaecati non minus quibusdam, totam doloribus tempora ea veniam rem deserunt autem facilis commodi quasi!"
+        createdAt={post.createdAt}
+        title={post.title}
+        excerpt={post.excerpt}
       />
     </section>
   );
