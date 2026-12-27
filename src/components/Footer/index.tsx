@@ -1,6 +1,8 @@
 import Link from "next/link";
 
-export default function Footer() {
+export default async function Footer() {
+  "use cache";
+
   return (
     <footer className="pb-16 text-center">
       <p>
